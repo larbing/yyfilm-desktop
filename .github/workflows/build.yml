@@ -1,0 +1,51 @@
+# GitHub Actions — 自动编译 yyfilm-desktop.exe（Windows amd64）
+# 触发：push 到 main（验证构建 + artifact）、push 标签 v*（构建 + GitHub Release）、手动
+# 复用本地同一构建链：build.ps1（icon 已入库 → go-winres → go build -tags production）
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write # tag 发布 Release 需要
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build (icon → go-winres → go build)
+        shell: pwsh
+        run: ./build.ps1
+
+      # tag 构建：产出带版本号的发布文件名
+      - name: Rename with version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: Copy-Item bin/yyfilm-desktop.exe "bin/yyfilm-desktop-${{ github.ref_name }}-windows-amd64.exe"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yyfilm-desktop-windows-amd64
+          path: bin/yyfilm-desktop.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: bin/yyfilm-desktop-*-windows-amd64.exe
+          generate_release_notes: true
