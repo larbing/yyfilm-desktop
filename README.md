@@ -10,6 +10,14 @@
 - 固定 WebView2 用户数据目录（`%APPDATA%\yyfilm\webview2`），保留站点登录态与播放历史
 - go-winres 嵌入应用图标（exe / 任务栏 / 标题栏）
 
+## 界面预览
+
+| 首页 | 电影频道 | 详情播放 |
+| :---: | :---: | :---: |
+| <img src="docs/shots/home.png" width="260"/> | <img src="docs/shots/channel.png" width="260"/> | <img src="docs/shots/detail.png" width="260"/> |
+
+> 截图为站内页面，桌面端即以 1440×900 主窗口加载同样的内容。
+
 ## 一键打包
 
 ```powershell
