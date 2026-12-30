@@ -12,11 +12,11 @@
 
 ## 界面预览
 
-| 首页 | 电影频道 | 详情播放 |
+| 首页 | 电视剧频道 | 详情播放 |
 | :---: | :---: | :---: |
-| <img src="docs/shots/home.png" width="260"/> | <img src="docs/shots/channel.png" width="260"/> | <img src="docs/shots/detail.png" width="260"/> |
+| <img src="docs/shots/home.jpg" width="300"/> | <img src="docs/shots/channel.jpg" width="300"/> | <img src="docs/shots/detail.jpg" width="300"/> |
 
-> 截图为站内页面，桌面端即以 1440×900 主窗口加载同样的内容。
+> 桌面端实截（1440×900 主窗口）。
 
 ## 一键打包
 
