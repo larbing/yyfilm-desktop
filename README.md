@@ -57,7 +57,7 @@
 # 产出 bin\yyfilm-desktop.exe
 ```
 
-首次构建自动：生成图标（`scripts/make-ico.ps1`）→ 安装 go-winres（如缺失）→ 生成 `.syso` 资源 → Go 编译。
+首次构建自动：生成图标（`tools/mkicon` 纯 Go，源图 `scripts/icon.png`）→ 安装 go-winres（如缺失）→ 生成 `.syso` 资源 → Go 编译。
 
 ## 🛠️ 开发调试
 
@@ -80,7 +80,8 @@ yyfilm-desktop/
 ├── main.go               # 入口
 ├── desktop/app.go        # 窗口 + 托盘 + 单实例 + 关窗隐藏
 ├── desktop/assets/       # 应用图标（脚本生成）
-├── scripts/make-ico.ps1  # GDI+ 绘制图标并打包 ico
+├── tools/mkicon/         # 图标生成器（纯 Go：icon.png → 多尺寸高清 ICO）
+├── scripts/icon.png      # 图标源图（品牌图形，可替换为方形 ≤256px PNG）
 ├── build.ps1             # 一键打包脚本
 └── package.json          # npm 脚本入口
 ```
