@@ -1,6 +1,6 @@
 # GitHub Actions — 自动编译 yyfilm-desktop.exe（Windows amd64）
 # 触发：push 到 main（验证构建 + artifact）、push 标签 v*（构建 + GitHub Release）、手动
-# 复用本地同一构建链：build.ps1（icon 已入库 → go-winres → go build -tags production）
+# 复用本地同一构建链：tools/build（图标增量生成 → winres syso → go build -tags production）
 name: build
 
 on:
@@ -25,9 +25,9 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Build (icon → go-winres → go build)
+      - name: Build (icon → syso → go build)
         shell: pwsh
-        run: ./build.ps1
+        run: go run ./tools/build
 
       # tag 构建：产出带版本号的发布文件名
       - name: Rename with version
